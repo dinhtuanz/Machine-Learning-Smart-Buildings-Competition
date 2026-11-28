@@ -1,4 +1,16 @@
-# Smart Buildings Foundation Model Competition — Starter Kit
+# Machine-Learning-Smart-Buildings-Competition
+
+Project nh?m 3 ng??i cho [NeurIPS 2026 Smart Buildings Competition](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview).
+
+- H??ng d?n c?i ??t, nh?nh/PR, review v? n?p Kaggle: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Ghi l?i k?t qu?: [m?u th? nghi?m](docs/EXPERIMENT_TEMPLATE.md).
+- Repo nh?m: `origin`; starter-kit ban t? ch?c: `upstream`.
+- D?ng Python **3.12** v? gi? nguy?n c?c dependency ?? ghim.
+- CI ch?y regression test v? rollout ng?n; ch?t l??ng policy ph?i ki?m tra b?ng full evaluation.
+
+Gi? `LICENSE` v? `NOTICE` c?a starter-kit. Ph?n d??i l? h??ng d?n k? thu?t t? d? ?n g?c.
+
+## Smart Buildings Foundation Model Competition — Starter Kit
 
 Develop a single control policy that operates the HVAC systems of commercial
 buildings across a range of layouts and weather conditions, deciding when to

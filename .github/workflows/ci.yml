@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install pinned runtime dependencies
+        run: python -m pip install -e .
+      - name: Check dependency compatibility
+        run: python -m pip check
+      - name: Compile Python sources
+        run: python -m compileall -q smart_buildings check_scales.py score_leaderboard.py
+      - name: Run simulator regression tests
+        run: python -m smart_buildings.smart_control.simulator.return_air_mixing_test
+      - name: Smoke test policy interface (not a benchmark)
+        run: >-
+          python -m smart_buildings.evaluate --policies transfer
+          --buildings building_train_1 --weathers fairbanks_1 --steps 2

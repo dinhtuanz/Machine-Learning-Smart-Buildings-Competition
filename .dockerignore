@@ -10,3 +10,7 @@ report
 images
 *.mp4
 .DS_Store
+.env
+.env.*
+.kaggle
+kaggle.json

@@ -38,3 +38,31 @@ smart_buildings/test_buildings/
 smart_buildings/test_scenarios/
 **/holdout*/
 **/test_set*/
+
+# Team credentials and local configuration
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+
+# Local training artifacts (share through private artifact storage)
+/data/
+artifacts/
+checkpoints/
+models/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+
+# Local tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
