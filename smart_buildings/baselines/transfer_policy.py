@@ -1,9 +1,10 @@
-"""Starting point for your own policy. Edit this file.
+"""Team policy: a more responsive hot-water reset variant of ``pid_water``.
 
-This is the template a submission is built from. As shipped it returns the zero
-action on every step, which is a valid action but a poor controller: it does
-nothing at all. It exists so `python -m smart_buildings.evaluate` runs out of
-the box and so you have a working shape to edit rather than a blank file.
+The only controller change is the demand reset band: full hot-water supply
+temperature is requested at 2 K mean zone heating shortfall instead of 4 K.
+Air-side control, proportional reheat, pump control and the saturation floor
+are inherited unchanged from ``PIDWaterResetPolicy``. This is an experiment,
+not a claim of improvement over the reference baseline.
 
 Run it with:
 
@@ -140,7 +141,7 @@ the penalty is **unbounded** -- it grows quadratically once a zone is more than
 5 K outside the band, so one badly neglected zone can dominate a whole episode.
 
 Doing nothing is not safe, and the zero action is not "nothing". Zero is the
-*middle* of each normalised range, so leaving this file as shipped commands every
+*middle* of each normalised range, so returning a zero action commands every
 damper half open and every valve half shut, not off. Look at the shipped
 baselines in this directory for reference points. The four that define the
 score are ``bang_bang``, ``fixed_setpoint``, ``pid`` and ``pid_water``, and the
@@ -151,53 +152,20 @@ the floor everywhere has to be good in both. ``all_off`` is runnable too, as a
 sense of what an actually-off building costs, but it is not one of the four.
 """
 
-from collections.abc import Mapping
-from typing import Any
-
-import numpy as np
+from smart_buildings.baselines.pid_plus import PIDWaterResetPolicy
 
 
-class TransferPolicy:
-    """Returns the zero action every step. Replace ``get_action`` with control."""
+class TransferPolicy(PIDWaterResetPolicy):
+    """``pid_water`` with a steeper demand-to-water-temperature response.
 
-    name = "transfer"
+    The demand fraction is mean zone shortfall / RESET_FULL_K, clipped to
+    [0, 1]. Halving the band doubles this term; the inherited air-side
+    saturation floor may already request hotter water and takes precedence.
+    The native supply-water range remains 310-350 K.
+    """
 
-    def __init__(
-        self,
-        building_meta_data: Mapping[str, Any],
-        action_spec: Any,
-    ) -> None:
-        """Set up whatever your policy needs, once per building.
+    RESET_FULL_K = 2.0
 
-        Args:
-            building_meta_data: Action indices, observation field names,
-                zone-to-AHU assignment, floor plan, comfort schedule and
-                normalisation constants for this building. Build any index
-                tables here, not in ``get_action`` -- this runs once, that runs
-                8640 times.
-            action_spec: The hybrid action spec for this building.
-        """
-        self.metadata = building_meta_data
-        self.action_spec = action_spec
-        self.n_discrete = int(building_meta_data["n_discrete_action"])
-        self.n_continuous = int(building_meta_data["n_continuous_action"])
-
-        # Number of air handlers. Counted from the index table rather than from
-        # the action width, which also carries the water system and two entries
-        # per VAV box.
-        self.num_ahus = len(building_meta_data["temp_indices"])
-
-    def get_action(self, obs: np.ndarray) -> dict[str, np.ndarray]:
-        """Return one action for the current observation.
-
-        Args:
-            obs: Flat observation vector for this building.
-
-        Returns:
-            ``{"continuous_action": float32 (3K+2+2V,),
-               "discrete_action": int32 (K+1,)}``
-        """
-        return {
-            "continuous_action": np.zeros(self.n_continuous, dtype=np.float32),
-            "discrete_action": np.zeros(self.n_discrete, dtype=np.int32),
-        }
+    @property
+    def name(self) -> str:
+        return "transfer"
