@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Evaluate HVAC control policies on generated smart-building scenarios.
 
-Participants use this script to test their own policy. It ships with a trivial
-built-in ``default`` policy so it runs out of the box; replace it with your own.
+Participants use this script to test their own policy. The default CLI policy
+is ``transfer``, with its baseline preset.
 
 Policies must implement:
 
@@ -77,9 +77,8 @@ from smart_buildings.smart_control.utils.scenario_generator import (
 
 # Runnable policies, keyed by what you pass to --policies.
 #
-# "transfer" is the template you edit: it lives in baselines/transfer_policy.py,
-# ships returning the zero action, and its module docstring is the interface
-# contract. Register your own policy here.
+# "transfer" is the team entry point in baselines/transfer_policy.py.
+# Its module docstring describes the policy interface.
 #
 # The other five are hand-written reference controllers. Four of them --
 # bang_bang, fixed_setpoint, pid and pid_water -- form the fixed baseline set
@@ -779,17 +778,14 @@ def evaluate_config_dir(
 def build_arg_parser() -> argparse.ArgumentParser:
     """CLI for participant policy evaluation."""
     parser = argparse.ArgumentParser(
-        description=(
-            "Evaluate HVAC control policies on generated smart-building scenarios. "
-            "Ships with a trivial 'default' policy; register your own in POLICY_MAP."
-        ),
+        description="Evaluate HVAC control policies on generated smart-building scenarios.",
     )
     parser.add_argument(
         "--policies",
         nargs="+",
         default=["transfer"],
         choices=sorted(POLICY_MAP.keys()),
-        help="Policy keys to evaluate (default: transfer, the editable template)",
+        help="Policy keys to evaluate (default: transfer with its baseline preset)",
     )
     parser.add_argument(
         "--scenarios-dir",
