@@ -24,3 +24,13 @@ python -m pip check
 ## Limits
 
 This record does not claim a 30-scenario full-episode evaluation or a Kaggle leaderboard result. Source fingerprints and raw outcomes are stored in each run manifest.
+
+## Day 1 acceptance recheck
+
+| Criterion | Result | Evidence |
+| --- | --- | --- |
+| Intended runtime and dependency checks | Python 3.12.16, all 22 direct dependency pins matched and `uv pip check` passed for 82 installed packages. | [Environment report](../../results/sb/r01-day1-audit/environment-and-manifest.json) |
+| Manifest counts, input integrity and held-out buildings | Confirmed 20 `dev`, 10 `holdout`, 5 `screen` and 2 `smoke`. All 30 shipped pairs matched `training_set.yaml`, with readable inputs and finite arrays. `building_train_2` and `building_train_7` are held out. The Git manifest hash matched the previous evidence. The Windows working copy uses CRLF and has a different raw hash. | [Manifest report](../../results/sb/r01-day1-audit/environment-and-manifest.json) |
+| Two smoke runs, two regression suites and reference score | Both CPU smoke runs completed two steps with finite rewards. All four return-air and five boiler tests passed. The shipped `pid_water` reference recomputed to `0.05414129648076271`. | [Smoke summaries](../../results/sb/r01-day1-audit/cli-parity.json) · [Test log](../../results/sb/r01-day1-audit/tests.log) |
+
+The audit ran on `238315293f38793da8105c5f8b5ef31600c6bcce`. Use the [environment setup](../trien-khai/PHUONG-PHAP-DANH-GIA.md#moi-truong) on a second machine and the [SB-P01 recheck commands](SB-P01.md#day-1-acceptance-recheck) for smoke. The CLI smoke used a single process per layout. Run the regressions with `python -m unittest smart_buildings.smart_control.simulator.return_air_mixing_test smart_buildings.smart_control.simulator.boiler_energy_balance_test`. This workspace used `uv --no-cache pip check --python .\.venv\Scripts\python.exe`.
