@@ -14,6 +14,7 @@ uv run python -m smart_buildings.run_environment --building building_train_1 --w
 ```
 
 Hoặc tạo venv bằng Python 3.12 rồi chạy `python -m pip install -e ".[dev]"` trong venv.
+Khi lockfile chưa đồng bộ, dùng cách cài editable theo `pyproject.toml` và ghi cách cài trong hồ sơ. [Kiểm tra môi trường](docs/trien-khai/PHUONG-PHAP-DANH-GIA.md#moi-truong)
 Không tự nâng NumPy/Numba: các phiên bản trong `pyproject.toml` được ghim theo môi trường Kaggle.
 
 ## Nhánh và pull request
@@ -52,7 +53,7 @@ uv run python -m smart_buildings.smart_control.simulator.return_air_mixing_test
 uv run python -m smart_buildings.evaluate --policies transfer --buildings building_train_1 --weathers fairbanks_1 --steps 288
 # Chạy đủ 30 scenario, mặc định 8640 bước, trước khi so điểm hoặc chọn submission.
 uv run python -m smart_buildings.evaluate --policies transfer
-uv run python score_leaderboard.py
+uv run python score_leaderboard.py smart_buildings/results --expect 30
 ```
 
 Mỗi thí nghiệm ghi commit, policy, tham số, seed nếu có, scenario, số bước và kết quả

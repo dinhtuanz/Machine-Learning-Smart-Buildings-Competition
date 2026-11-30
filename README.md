@@ -1,14 +1,15 @@
 # Machine-Learning-Smart-Buildings-Competition
 
-Project nh?m 3 ng??i cho [NeurIPS 2026 Smart Buildings Competition](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview).
+Project nhóm 3 người cho [NeurIPS 2026 Smart Buildings Competition](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview).
 
-- H??ng d?n c?i ??t, nh?nh/PR, review v? n?p Kaggle: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Ghi l?i k?t qu?: [m?u th? nghi?m](docs/EXPERIMENT_TEMPLATE.md).
-- Repo nh?m: `origin`; starter-kit ban t? ch?c: `upstream`.
-- D?ng Python **3.12** v? gi? nguy?n c?c dependency ?? ghim.
-- CI ch?y regression test v? rollout ng?n; ch?t l??ng policy ph?i ki?m tra b?ng full evaluation.
+- [Hướng dẫn cài đặt, nhánh, review và nộp Kaggle](CONTRIBUTING.md).
+- [Kế hoạch triển khai cho nhóm ba người và mục lục mã công việc](docs/trien-khai/README.md).
+- [Mẫu ghi kết quả thí nghiệm](docs/EXPERIMENT_TEMPLATE.md).
+- Repo nhóm dùng remote `origin`. Starter kit ban tổ chức dùng remote `upstream`.
+- Dùng Python **3.12** và bộ dependency đã ghim.
+- CI chạy regression test và rollout ngắn. Dùng full evaluation để đo chất lượng policy.
 
-Gi? `LICENSE` v? `NOTICE` c?a starter-kit. Ph?n d??i l? h??ng d?n k? thu?t t? d? ?n g?c.
+Giữ `LICENSE` và `NOTICE` của starter kit. Phần dưới là hướng dẫn kỹ thuật từ dự án gốc.
 
 ## Smart Buildings Foundation Model Competition — Starter Kit
 
