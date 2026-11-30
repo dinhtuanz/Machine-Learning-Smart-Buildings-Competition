@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "competition_slug": "neurips-2026-smart-buildings",
+  "competition_id": 157303,
+  "verified_at_utc": "2026-11-30T06:46:00Z",
+  "sources": {
+    "platform_configuration": "https://www.kaggle.com/api/i/competitions.CompetitionService/GetCompetition",
+    "timeline": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/timeline",
+    "rules": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/rules",
+    "team": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/team",
+    "submissions": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/submissions",
+    "runtime": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/code-requirements",
+    "evaluation": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation",
+    "data": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/data?select=kaggle_evaluation",
+    "code": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/code",
+    "official_notebook": "https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook?scriptVersionId=358058240",
+    "official_output": "https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook/output?scriptVersionId=358058240",
+    "starter_kit_snapshot": "https://github.com/smart-buildings-2026/starter-kit/tree/1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "kaggle_competitions_docs": "https://www.kaggle.com/docs/competitions"
+  },
+  "deadlines": {
+    "source": "platform_configuration",
+    "timezone_vietnam": "Asia/Saigon",
+    "entry": {
+      "utc": "2026-12-03T23:59:59Z",
+      "vietnam": "2026-12-04T06:59:59+07:00"
+    },
+    "team_merger": {
+      "utc": "2026-12-03T23:59:59Z",
+      "vietnam": "2026-12-04T06:59:59+07:00"
+    },
+    "final_submission": {
+      "utc": "2027-01-15T17:59:59Z",
+      "vietnam": "2027-01-16T00:59:59+07:00"
+    },
+    "final_selection": {
+      "separate_deadline": null,
+      "plan_before_utc": "2027-01-15T17:59:59Z",
+      "plan_before_vietnam": "2027-01-16T00:59:59+07:00",
+      "basis": "Competition close shown in Timeline and confirmed by the platform API. Rules and Submissions show the selection limit and publish no separate selection timestamp."
+    }
+  },
+  "limits": {
+    "max_team_size": 5,
+    "daily_submissions_per_team": 5,
+    "max_final_submissions": 2,
+    "final_selection_fallback": "Kaggle fills unselected slots from the highest-performing eligible submissions."
+  },
+  "team_status": {
+    "status": "verified",
+    "name": "INT3405E1_TTQ",
+    "expected_member_count": 3,
+    "confirmed_member_count": 3,
+    "member_usernames": ["trungphmasd", "dinhtuanz", "studentdoeskaggle"],
+    "observed_from_username": "studentdoeskaggle",
+    "source": "team"
+  },
+  "runtime": {
+    "submission_mode": "Kaggle Notebook",
+    "accelerator": "None (CPU)",
+    "internet": false,
+    "max_cpu_runtime_minutes": 540,
+    "working_directory": "/kaggle/working",
+    "public_example_scenarios": 1,
+    "hidden_evaluation_scenarios": 30,
+    "scored_steps_per_scenario": 8640
+  },
+  "assets": [
+    {
+      "type": "organizer_notebook",
+      "name": "TransferPolicy Notebook",
+      "owner": "Ayush Rai",
+      "owner_username": "ayushrai1114",
+      "url": "https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook?scriptVersionId=358058240",
+      "kernel_id": 138515963,
+      "version": 1,
+      "version_id": 219365060,
+      "run_id": 358058240,
+      "source_sha256": "786545a08be78ce7e9f60110297fc345a91fe1a39c8eedd4058b5444913629c5",
+      "attached_competition_id": 157303
+    },
+    {
+      "type": "competition",
+      "name": "Smart Buildings Competition",
+      "owner": "University of Washington",
+      "url": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/data",
+      "bundle_name": "university-washington-smart-buildings",
+      "bundle_id": 12684036,
+      "version": 9,
+      "version_id": 23594193,
+      "version_notes": "Data prep @ 281a8f68ba8df5f7521cb906bd1f39efd893dce4",
+      "roots": ["/kaggle/input/competitions/neurips-2026-smart-buildings"],
+      "harness_files": ["kaggle_evaluation/smart_buildings_inference_server.py", "kaggle_evaluation/gateway.py"],
+      "gateway_kernel_id": 133078779,
+      "private_gateway_version": null
+    }
+  ],
+  "policy_interface": {
+    "module": "kaggle_evaluation.smart_buildings_inference_server",
+    "base_class": "Policy",
+    "example_class": "TransferPolicy",
+    "constructor": "__init__(building_meta_data, action_spec)",
+    "method": "get_action(obs: np.ndarray) -> dict[str, np.ndarray]",
+    "observation": {
+      "shape": "Flat vector with length determined by the building",
+      "dtype": null,
+      "metadata": "Use observation field names, action indices, zone-to-AHU assignments, floor plan, schedule and normalization constants in building_meta_data."
+    },
+    "continuous_action": {
+      "dtype": "float32",
+      "shape": "action_spec['continuous_action'].shape",
+      "length": "3 * AHUs + 2 + 2 * zones",
+      "normalized_bounds": [-1, 1]
+    },
+    "discrete_action": {
+      "dtype": "int32",
+      "shape": "action_spec['discrete_action'].shape",
+      "length": "AHUs + 1",
+      "values": [0, 1]
+    },
+    "action_bounds_source": "Clip using each action spec's low and high arrays. Use metadata for index positions.",
+    "lifecycle": "The harness constructs a fresh policy with metadata and action spec for each scenario and calls get_action for each observation in that episode.",
+    "runner": "SmartBuildingsInferenceServer(TransferPolicy).run(competition_data_folder=str(data_root))"
+  },
+  "submission_output": {
+    "producer": "official competition gateway",
+    "notebook_produces_predictions_manually": false,
+    "filename": "submission.parquet",
+    "path": "/kaggle/working/submission.parquet",
+    "schema": {
+      "columns_in_order": [
+        {"name": "row_id", "arrow_dtype": "large_string", "parquet_physical_type": "BYTE_ARRAY"},
+        {"name": "reward", "arrow_dtype": "float32", "parquet_physical_type": "FLOAT"}
+      ],
+      "key_column": "row_id",
+      "key_format": "<building>/<weather>",
+      "row_order": null,
+      "rows_per_scenario": 1,
+      "reward": "Mean per-step reward over the scenario episode."
+    },
+    "public_example": {
+      "rows": 1,
+      "row_id": "building_train_1/atlanta_2",
+      "sha256": "4481132133bb3f5fc230561d90fc8b2fc8d5ebc2a843099ef82a9f120e19a6e5"
+    },
+    "hidden_rows_expected": 30
+  }
+}
