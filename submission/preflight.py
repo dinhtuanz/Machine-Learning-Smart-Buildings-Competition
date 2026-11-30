@@ -64,6 +64,12 @@ class SmartBuildingsInferenceServer:
         self.policy_cls = policy_cls
 
     def run(self, competition_data_folder: str) -> None:
+        from smart_buildings import evaluate
+
+        simulator_path = Path(competition_data_folder) / "smart_buildings" / "evaluate.py"
+        if Path(evaluate.__file__).resolve() != simulator_path.resolve():
+            raise RuntimeError(f"Expected the competition simulator from {simulator_path}")
+
         fixture_path = Path(os.environ["SB_FIXTURE_PATH"])
         actions_out_path = Path(os.environ["SB_ACTIONS_OUT_PATH"])
         submission_path = Path(os.environ["SB_SUBMISSION_OUTPUT_PATH"])
@@ -306,6 +312,12 @@ def execute_notebook_preflight(
         (harness_pkg / "__init__.py").write_text("", encoding="utf-8")
         (harness_pkg / "smart_buildings_inference_server.py").write_text(
             HARNESS_FIXTURE_SOURCE, encoding="utf-8"
+        )
+        simulator_pkg = comp_dir / "smart_buildings"
+        simulator_pkg.mkdir()
+        (simulator_pkg / "evaluate.py").write_text(
+            '"""Stand-in for the competition simulator imported by the gateway."""\n',
+            encoding="utf-8",
         )
 
         team_bundle_dir = kaggle_input / "team-code"
