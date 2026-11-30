@@ -1,0 +1,24 @@
+{
+  "case": "building_train_4/atlanta_5",
+  "policy": "precondition",
+  "case_sha256": "408f037818500720c2434d2c5db59f343ee977a7a1725f15dd2fc39e642114c2",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "config": {
+    "RESET_FULL_K": 4.0,
+    "precondition": true,
+    "fan_reset": false
+  },
+  "status": "ok",
+  "total_steps": 1152,
+  "total_reward": -33.56666134449188,
+  "avg_reward": -0.029137726861538087,
+  "score": 0.029137726861538087,
+  "occupied_steps": 469,
+  "seconds_per_step": 0.2746504092884076,
+  "wall_seconds": 349.42854780000926,
+  "comfort_loss": 0.01958687027461489,
+  "energy_loss": 0.007752953227645776,
+  "carbon_loss": 0.001797903464277321,
+  "components_sha256": "dea4ecd7828b92a0568a94b3bd49a05eac2c8f90e78ac27f3254cbc7e3b3fc6d"
+}

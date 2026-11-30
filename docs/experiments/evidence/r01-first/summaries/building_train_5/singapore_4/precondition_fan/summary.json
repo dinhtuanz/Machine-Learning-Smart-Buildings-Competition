@@ -1,0 +1,24 @@
+{
+  "case": "building_train_5/singapore_4",
+  "policy": "precondition_fan",
+  "case_sha256": "845d160cb71d6e733bc1aa375bcf61c19e76e7bb24242c37c8558ab78e5bda13",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "config": {
+    "RESET_FULL_K": 4.0,
+    "precondition": true,
+    "fan_reset": true
+  },
+  "status": "ok",
+  "total_steps": 1152,
+  "total_reward": -47.5024286681728,
+  "avg_reward": -0.041234747107788884,
+  "score": 0.041234747107788884,
+  "occupied_steps": 469,
+  "seconds_per_step": 0.22096818828112597,
+  "wall_seconds": 272.9953952000069,
+  "comfort_loss": 0.02983406934082874,
+  "energy_loss": 0.008590799929273394,
+  "carbon_loss": 0.0028098777746840323,
+  "components_sha256": "65c5fd9ca2f3654f9fe911e1343f52bd1f2b151c760fdebf7cad204a0c7fd211"
+}

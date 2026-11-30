@@ -1,0 +1,296 @@
+{
+  "preset": "precondition",
+  "steps": 17,
+  "rows": [
+    {
+      "step": 0,
+      "timestamp": "2023-01-03 04:55:00-08:00",
+      "now": 0.0,
+      "soon": 0.0,
+      "band": [
+        289.0,
+        298.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 1,
+      "timestamp": "2023-01-03 05:00:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 2,
+      "timestamp": "2023-01-03 05:05:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 3,
+      "timestamp": "2023-01-03 05:10:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 4,
+      "timestamp": "2023-01-03 05:15:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 5,
+      "timestamp": "2023-01-03 05:20:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 6,
+      "timestamp": "2023-01-03 05:25:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 7,
+      "timestamp": "2023-01-03 05:30:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 8,
+      "timestamp": "2023-01-03 05:35:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "water_temperature_action": -0.9788755774497986
+    },
+    {
+      "step": 9,
+      "timestamp": "2023-01-03 05:40:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "water_temperature_action": -0.9698560833930969
+    },
+    {
+      "step": 10,
+      "timestamp": "2023-01-03 05:45:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "water_temperature_action": -0.9372891187667847
+    },
+    {
+      "step": 11,
+      "timestamp": "2023-01-03 05:50:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "water_temperature_action": -0.9398431777954102
+    },
+    {
+      "step": 12,
+      "timestamp": "2023-01-03 05:55:00-08:00",
+      "now": 0.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "water_temperature_action": -0.9256885051727295
+    },
+    {
+      "step": 13,
+      "timestamp": "2023-01-03 06:00:00-08:00",
+      "now": 1.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "water_temperature_action": -0.8932115435600281
+    },
+    {
+      "step": 14,
+      "timestamp": "2023-01-03 06:05:00-08:00",
+      "now": 1.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "water_temperature_action": -0.9311973452568054
+    },
+    {
+      "step": 15,
+      "timestamp": "2023-01-03 06:10:00-08:00",
+      "now": 1.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    },
+    {
+      "step": 16,
+      "timestamp": "2023-01-03 06:15:00-08:00",
+      "now": 1.0,
+      "soon": 1.0,
+      "band": [
+        294.0,
+        297.0
+      ],
+      "ahu_run": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_temperature_action": -1.0
+    }
+  ],
+  "purpose": "schedule transition check, not a score benchmark"
+}

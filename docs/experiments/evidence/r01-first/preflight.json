@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "preset": "precondition",
+  "code_zip_sha256": "6c85209d696b584bb365157f8fb12b0a7a201cebb2db885eb4eefd45522889f5",
+  "notebook_sha256": "75ee95615922b45704424e248912147dedfce691119989af8b3d1ef44905f53f",
+  "cases": [
+    {
+      "case": "building_train_1/fairbanks_1",
+      "steps": 8,
+      "synthetic_heating_cooling_schedule_cases": 8,
+      "parity": "exact",
+      "contract": "passed"
+    },
+    {
+      "case": "building_train_8/phoenix_4",
+      "steps": 8,
+      "synthetic_heating_cooling_schedule_cases": 8,
+      "parity": "exact",
+      "contract": "passed"
+    }
+  ],
+  "network": "no external connection allowed during policy checks",
+  "official_remote_server_execution": "not executed locally; test on Kaggle before submit",
+  "leaderboard_score": null
+}

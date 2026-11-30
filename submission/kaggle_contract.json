@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "competition_slug": "neurips-2026-smart-buildings",
+  "interface_observed_date_local": "2026-11-29",
+  "current_account_verified_at_utc": null,
+  "status": "interface-confirmed-previous-session-account-recheck-pending",
+  "sources": [
+    "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/data",
+    "https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook",
+    "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview",
+    "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/team"
+  ],
+  "runtime": {"accelerator": "None (CPU)", "internet": false, "limit_minutes_reference": 540},
+  "assets": [{"name": "Smart Buildings Competition", "type": "competition", "roots": [
+    "/kaggle/input/competitions/neurips-2026-smart-buildings",
+    "/kaggle/input/neurips-2026-smart-buildings"
+  ]}],
+  "policy_interface": {
+    "module": "kaggle_evaluation.smart_buildings_inference_server",
+    "base_class": "Policy",
+    "constructor": "__init__(building_meta_data, action_spec)",
+    "method": "get_action(obs)",
+    "continuous_action": {"dtype": "float32", "bounds": [-1, 1], "shape": "action_spec['continuous_action'].shape"},
+    "discrete_action": {"dtype": "int32", "values": [0, 1], "shape": "action_spec['discrete_action'].shape"},
+    "lifecycle": "Fresh policy instance per scenario; no cross-scenario state",
+    "runner": "SmartBuildingsInferenceServer(TransferPolicy).run(competition_data_folder=str(data_root))"
+  },
+  "submission_output": {
+    "producer": "official competition harness",
+    "notebook_produces_predictions_manually": false,
+    "filename_reference_from_plan": "submission.parquet",
+    "schema": null,
+    "schema_reason": "Harness owns the output; schema and latest harness version must be checked on Kaggle before an actual submission."
+  },
+  "deadlines": null,
+  "limits": null,
+  "team_status": null,
+  "pending": [
+    "Confirm all three members in the same Kaggle team.",
+    "Recheck entry/team deadlines: planning documents flag conflicting dates.",
+    "Recheck current quotas, final selections and official template version.",
+    "Run the release notebook on Kaggle and record version, runtime, submission ID and score."
+  ],
+  "previous_baseline_public_example": {
+    "case": "building_train_1/atlanta_2",
+    "total_reward": -212.37991364323352,
+    "mean_reward_displayed": -0.0246,
+    "steps_reported": 8641,
+    "wall_seconds_displayed": 799,
+    "leaderboard_score": null,
+    "note": "Observed in the user's previous notebook session; this is a public example, not a scored competition submission. Local evaluation uses exactly 8640 requested steps."
+  }
+}

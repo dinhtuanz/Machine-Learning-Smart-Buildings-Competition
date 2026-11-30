@@ -37,6 +37,10 @@ jobs:
         run: python -m compileall -q smart_buildings check_scales.py score_leaderboard.py
       - name: Run simulator regression tests
         run: python -m smart_buildings.smart_control.simulator.return_air_mixing_test
+      - name: Check transfer policy contract and water reset
+        run: python -m unittest smart_buildings.baselines.transfer_policy_test
+      - name: Check evaluation integrity
+        run: python -m unittest smart_buildings.team_eval_test
       - name: Smoke test policy interface (not a benchmark)
         run: >-
           python -m smart_buildings.evaluate --policies transfer

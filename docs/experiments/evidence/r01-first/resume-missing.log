@@ -1,0 +1,10 @@
+REUSE building_train_1/fairbanks_1 pid_water
+REUSE building_train_1/fairbanks_1 baseline
+REUSE building_train_1/fairbanks_1 precondition
+REUSE building_train_1/fairbanks_1 fan_reset
+REUSE building_train_1/fairbanks_1 precondition_fan
+REUSE building_train_8/phoenix_4 pid_water
+REUSE building_train_8/phoenix_4 baseline
+REUSE building_train_8/phoenix_4 precondition
+REUSE building_train_8/phoenix_4 fan_reset
+OK building_train_8/phoenix_4 precondition_fan score=0.0 (21.9s)

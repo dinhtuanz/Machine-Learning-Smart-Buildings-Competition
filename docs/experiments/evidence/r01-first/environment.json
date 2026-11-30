@@ -1,0 +1,19 @@
+{
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "2.0.2",
+    "numba": "0.60.0",
+    "pandas": "2.3.3",
+    "gymnasium": "1.2.0",
+    "gin-config": "0.5.0"
+  },
+  "manifest_sha256": "6a18cbdf0f045ff612be93e816abfd570a391bcff9ebd24dfa27d4930c807854",
+  "scenario_counts": {
+    "smoke": 2,
+    "screen": 5,
+    "dev": 20,
+    "holdout": 10
+  },
+  "manifest_validation": "passed",
+  "all_30_layouts_readable_and_finite": true
+}

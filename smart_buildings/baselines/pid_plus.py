@@ -181,14 +181,22 @@ class PIDWorstZonePolicy(PIDPolicy):
     def _ahu_error(self, obs: np.ndarray, ctrl, low: float, high: float) -> float:
         return self._worst_zone_error(obs, ctrl, low, high)
 
-    def get_action(self, obs: np.ndarray) -> dict[str, Any]:
+    def _control_band(self, obs):
         hour, day = self._get_hour_and_day(obs)
         is_weekday = day < 5
         is_work_hour = self.morning_start_hour <= hour < self.evening_start_hour
         if is_weekday and is_work_hour:
-            low_temp, high_temp = self.comfort_temp_window
-        else:
-            low_temp, high_temp = self.eco_temp_window
+            return self.comfort_temp_window
+        return self.eco_temp_window
+
+    def _idle_ahu(self, ctrl):
+        pass
+
+    def _fan_pressure(self, obs, ctrl, u, low, high):
+        return float(np.clip(2.0 * abs(u) - 1.0, -1.0, 1.0))
+
+    def get_action(self, obs: np.ndarray) -> dict[str, Any]:
+        low_temp, high_temp = self._control_band(obs)
 
         continuous = np.zeros(self.n_continuous, dtype=np.float32)
         discrete = np.zeros(self.n_discrete, dtype=np.int32)
@@ -211,6 +219,7 @@ class PIDWorstZonePolicy(PIDPolicy):
 
             state = self.pid_state[i]
             if error == 0.0:
+                self._idle_ahu(ctrl)
                 state["integral"] *= 0.5
                 state["prev_error"] = 0.0
                 continuous[ctrl["temp_idx"]] = -1.0
@@ -237,8 +246,8 @@ class PIDWorstZonePolicy(PIDPolicy):
             # effort could drift out of step with what was actually commanded.
             self._last_efforts.append(u)
             if ctrl["pressure_idx"] is not None:
-                continuous[ctrl["pressure_idx"]] = float(
-                    np.clip(2.0 * abs(u) - 1.0, -1.0, 1.0))
+                continuous[ctrl["pressure_idx"]] = self._fan_pressure(
+                    obs, ctrl, u, low_temp, high_temp)
             discrete[ctrl["run_discrete_idx"]] = 1
 
             if ctrl.get("recirc_idx") is not None:
@@ -327,8 +336,7 @@ class PIDEconomizerPolicy(PIDWorstZonePolicy):
         # Below this threshold the extra fan work required to move outside
         # air costs more than the chiller saving it buys, so economizing on a
         # small temperature advantage is a net loss.
-        pressure_pa = (self._commanded_pressure(u) + 1.0) * 0.5 * STATIC_PRESSURE_MAX_PA
-        pressure_pa = max(pressure_pa, MIN_STATIC_PRESSURE_PA)
+        pressure_pa = self._economizer_pressure_pa(ctrl, u)
         breakeven_k = pressure_pa * ECON_K_PER_PA
         if (inside - outside) <= breakeven_k:
             return 1.0
@@ -348,6 +356,13 @@ class PIDEconomizerPolicy(PIDWorstZonePolicy):
     def _commanded_pressure(u: float) -> float:
         """The normalized pressure this controller is about to write."""
         return float(np.clip(2.0 * abs(u) - 1.0, -1.0, 1.0))
+
+    def _economizer_pressure(self, ctrl, u):
+        return self._commanded_pressure(u)
+
+    def _economizer_pressure_pa(self, ctrl, u):
+        pressure = (self._economizer_pressure(ctrl, u) + 1.0) * 0.5 * STATIC_PRESSURE_MAX_PA
+        return max(pressure, MIN_STATIC_PRESSURE_PA)
 
 
 class PIDProportionalReheatPolicy(PIDEconomizerPolicy):
@@ -518,9 +533,7 @@ class PIDWaterResetPolicy(PIDProportionalReheatPolicy):
         if self.water_temp_idx is None:
             return action
 
-        hour, day = self._get_hour_and_day(obs)
-        is_work = day < 5 and self.morning_start_hour <= hour < self.evening_start_hour
-        low, high = self.comfort_temp_window if is_work else self.eco_temp_window
+        low, high = self._control_band(obs)
         shortfall = self._heating_shortfall(obs, low, high)
 
         # The integrator is updated on every step, including steps where no

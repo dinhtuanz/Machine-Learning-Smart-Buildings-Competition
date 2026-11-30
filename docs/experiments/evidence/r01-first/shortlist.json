@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "round": "r01",
+  "steps": 1152,
+  "manifest_sha256": "6a18cbdf0f045ff612be93e816abfd570a391bcff9ebd24dfa27d4930c807854",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "source_revision": "5ea0a41452793bfe66e770b9c4a658bc3dcde318",
+  "comparison_path": "results\\sb\\r01-screen\\compare\\comparison.json",
+  "ranking": [
+    {
+      "preset": "precondition",
+      "n_cases": 5,
+      "mean_score": 0.08446099806151197,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23794522945980942
+    },
+    {
+      "preset": "fan_reset",
+      "n_cases": 5,
+      "mean_score": 0.09238452375710407,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23858996974427604
+    },
+    {
+      "preset": "precondition_fan",
+      "n_cases": 5,
+      "mean_score": 0.0989125397516015,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.24156200610630346
+    },
+    {
+      "preset": "baseline",
+      "n_cases": 5,
+      "mean_score": 0.10052457535782082,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23888961635480477
+    }
+  ],
+  "entries": [
+    {
+      "preset": "baseline",
+      "n_cases": 5,
+      "mean_score": 0.10052457535782082,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23888961635480477,
+      "config": {
+        "RESET_FULL_K": 4.0,
+        "precondition": false,
+        "fan_reset": false
+      },
+      "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99"
+    },
+    {
+      "preset": "precondition",
+      "n_cases": 5,
+      "mean_score": 0.08446099806151197,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23794522945980942,
+      "config": {
+        "RESET_FULL_K": 4.0,
+        "precondition": true,
+        "fan_reset": false
+      },
+      "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99"
+    },
+    {
+      "preset": "fan_reset",
+      "n_cases": 5,
+      "mean_score": 0.09238452375710407,
+      "worst_case": "building_train_1/fairbanks_1",
+      "worst_case_score": 0.23858996974427604,
+      "config": {
+        "RESET_FULL_K": 4.0,
+        "precondition": false,
+        "fan_reset": true
+      },
+      "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99"
+    }
+  ]
+}

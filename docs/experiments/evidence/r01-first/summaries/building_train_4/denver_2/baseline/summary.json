@@ -1,0 +1,24 @@
+{
+  "case": "building_train_4/denver_2",
+  "policy": "baseline",
+  "case_sha256": "45585d3524bdd6f93f7a0bdc9d1f3d94c181d23d6573ed994b7c930551cf7938",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "config": {
+    "RESET_FULL_K": 4.0,
+    "precondition": false,
+    "fan_reset": false
+  },
+  "status": "ok",
+  "total_steps": 1152,
+  "total_reward": -49.526400090599054,
+  "avg_reward": -0.04299166674531168,
+  "score": 0.04299166674531168,
+  "occupied_steps": 469,
+  "seconds_per_step": 0.23597415390607543,
+  "wall_seconds": 303.2107393000042,
+  "comfort_loss": 0.03772934606143583,
+  "energy_loss": 0.0021376092743802624,
+  "carbon_loss": 0.0031247115061306535,
+  "components_sha256": "043727ac667b2fbac8970dd7ded3a9a2a1f485d8447e3bcccdc9d47b4ba344e7"
+}

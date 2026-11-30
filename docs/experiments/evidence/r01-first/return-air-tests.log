@@ -1,0 +1,57 @@
+Excerpt from the local regression log; full log remains in results/sb/r01-evidence/return-air-tests.log.
+
+I1130 02:34:25.739441  5424 environment.py:611] Field 319: hod_sin_006
+I1130 02:34:25.739441  5424 environment.py:611] Field 320: hod_sin_007
+I1130 02:34:25.739441  5424 environment.py:611] Field 321: hod_sin_008
+I1130 02:34:25.739441  5424 environment.py:611] Field 322: hod_sin_009
+I1130 02:34:25.740454  5424 environment.py:611] Field 323: hod_sin_010
+I1130 02:34:25.740454  5424 environment.py:611] Field 324: hod_sin_011
+I1130 02:34:25.740454  5424 environment.py:611] Field 325: dow_cos_000
+I1130 02:34:25.740454  5424 environment.py:611] Field 326: dow_cos_001
+I1130 02:34:25.740454  5424 environment.py:611] Field 327: dow_cos_002
+I1130 02:34:25.740454  5424 environment.py:611] Field 328: dow_cos_003
+I1130 02:34:25.740454  5424 environment.py:611] Field 329: dow_cos_004
+I1130 02:34:25.740454  5424 environment.py:611] Field 330: dow_cos_005
+I1130 02:34:25.740454  5424 environment.py:611] Field 331: dow_cos_006
+I1130 02:34:25.740454  5424 environment.py:611] Field 332: dow_cos_007
+I1130 02:34:25.740454  5424 environment.py:611] Field 333: dow_cos_008
+I1130 02:34:25.740454  5424 environment.py:611] Field 334: dow_cos_009
+I1130 02:34:25.740454  5424 environment.py:611] Field 335: dow_cos_010
+I1130 02:34:25.740454  5424 environment.py:611] Field 336: dow_cos_011
+I1130 02:34:25.740454  5424 environment.py:611] Field 337: dow_sin_000
+I1130 02:34:25.740454  5424 environment.py:611] Field 338: dow_sin_001
+I1130 02:34:25.740454  5424 environment.py:611] Field 339: dow_sin_002
+I1130 02:34:25.740454  5424 environment.py:611] Field 340: dow_sin_003
+I1130 02:34:25.740454  5424 environment.py:611] Field 341: dow_sin_004
+I1130 02:34:25.740454  5424 environment.py:611] Field 342: dow_sin_005
+I1130 02:34:25.740454  5424 environment.py:611] Field 343: dow_sin_006
+I1130 02:34:25.740454  5424 environment.py:611] Field 344: dow_sin_007
+I1130 02:34:25.740454  5424 environment.py:611] Field 345: dow_sin_008
+I1130 02:34:25.740454  5424 environment.py:611] Field 346: dow_sin_009
+I1130 02:34:25.741451  5424 environment.py:611] Field 347: dow_sin_010
+I1130 02:34:25.741451  5424 environment.py:611] Field 348: dow_sin_011
+I1130 02:34:25.741451  5424 environment.py:611] Field 349: comfort_mode_now
+I1130 02:34:25.741451  5424 environment.py:611] Field 350: comfort_mode_soon
+I1130 02:34:25.741451  5424 environment.py:611] Field 351: num_occupants
+[ RUN      ] ReturnAirMixingTest.test_closed_dampers_carry_no_weight
+I1130 02:34:26.056073  5424 environment.py:1613] Restarting the environment for 2023-03-05 06:00:00 to 2023-04-04
+06:00:00
+[       OK ] ReturnAirMixingTest.test_closed_dampers_carry_no_weight
+[ RUN      ] ReturnAirMixingTest.test_no_airflow_falls_back_to_the_area_mean
+I1130 02:34:26.096251  5424 environment.py:1613] Restarting the environment for 2023-03-05 06:00:00 to 2023-04-04
+06:00:00
+[       OK ] ReturnAirMixingTest.test_no_airflow_falls_back_to_the_area_mean
+[ RUN      ] ReturnAirMixingTest.test_recirculated_air_is_the_airflow_weighted_mixture
+I1130 02:34:26.137541  5424 environment.py:1613] Restarting the environment for 2023-03-05 06:00:00 to 2023-04-04
+06:00:00
+[       OK ] ReturnAirMixingTest.test_recirculated_air_is_the_airflow_weighted_mixture
+[ RUN      ] ReturnAirMixingTest.test_the_step_and_the_cooling_bill_both_use_it
+I1130 02:34:26.178156  5424 environment.py:1613] Restarting the environment for 2023-03-05 06:00:00 to 2023-04-04
+06:00:00
+I1130 02:34:30.676304  5424 environment.py:1756] building_train_1/atlanta_2: episode=4 step=0 current_time=2023-03-05
+06:05:00 step_reward=-0.45 cumulative_reward=-0.45 episode_time= 4.50s step_time=4.48s
+[       OK ] ReturnAirMixingTest.test_the_step_and_the_cooling_bill_both_use_it
+----------------------------------------------------------------------
+Ran 4 tests in 23.840s
+
+OK

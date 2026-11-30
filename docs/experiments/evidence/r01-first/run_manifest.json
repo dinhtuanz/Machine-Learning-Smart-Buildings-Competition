@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "6a18cbdf0f045ff612be93e816abfd570a391bcff9ebd24dfa27d4930c807854",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "policy_sha256": {
+    "baseline": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+    "precondition": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+    "fan_reset": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+    "precondition_fan": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99"
+  },
+  "inputs": {
+    "building_train_4/atlanta_5": "408f037818500720c2434d2c5db59f343ee977a7a1725f15dd2fc39e642114c2",
+    "building_train_4/denver_2": "45585d3524bdd6f93f7a0bdc9d1f3d94c181d23d6573ed994b7c930551cf7938",
+    "building_train_1/fairbanks_1": "9692fb9c05f4683979fadc113eb8f5677fbc683a6e619acf5a38c03a57c8ad33",
+    "building_train_8/phoenix_4": "7193ce39fa08e4f3522d38cf95fb3d66ea2bab40724cf82b7a886622f92aa477",
+    "building_train_5/singapore_4": "845d160cb71d6e733bc1aa375bcf61c19e76e7bb24242c37c8558ab78e5bda13"
+  },
+  "steps": 1152,
+  "presets": [
+    "baseline",
+    "precondition",
+    "fan_reset",
+    "precondition_fan"
+  ],
+  "configs": {
+    "baseline": {
+      "RESET_FULL_K": 4.0,
+      "precondition": false,
+      "fan_reset": false
+    },
+    "precondition": {
+      "RESET_FULL_K": 4.0,
+      "precondition": true,
+      "fan_reset": false
+    },
+    "fan_reset": {
+      "RESET_FULL_K": 4.0,
+      "precondition": false,
+      "fan_reset": true
+    },
+    "precondition_fan": {
+      "RESET_FULL_K": 4.0,
+      "precondition": true,
+      "fan_reset": true
+    }
+  },
+  "components": true,
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "2.0.2",
+    "numba": "0.60.0",
+    "pandas": "2.3.3",
+    "gymnasium": "1.2.0",
+    "gin-config": "0.5.0",
+    "scipy": "1.16.3",
+    "protobuf": "5.29.5"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "runner_sha256": "3343e63a1539a68fce6ec4cee5b0da61a0eba977257031a9b06e1152889f9828",
+  "source_revision": "5ea0a41452793bfe66e770b9c4a658bc3dcde318",
+  "dirty_files": " M .github/workflows/ci.yml\n M smart_buildings/baselines/pid_plus.py\n M smart_buildings/baselines/transfer_policy.py\n?? AGENTS.md\n?? docs/experiments/\n?? docs/trien-khai/\n?? notebooks/\n?? scripts/\n?? smart_buildings/baselines/transfer_policy_test.py\n?? smart_buildings/team_eval.py\n",
+  "scenarios_dir": "smart_buildings/training_scenarios",
+  "cases": [
+    "building_train_4/atlanta_5",
+    "building_train_4/denver_2",
+    "building_train_1/fairbanks_1",
+    "building_train_8/phoenix_4",
+    "building_train_5/singapore_4"
+  ],
+  "created_at_utc": "2026-11-29T19:29:58.151205+00:00"
+}

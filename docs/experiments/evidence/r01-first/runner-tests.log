@@ -1,0 +1,73 @@
+python.exe : ....
+At line:2 char:1
++ & '.\.venv\Scripts\python.exe' -m unittest smart_buildings.team_eval_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (....:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.155s
+
+OK
+{
+  "summaries": [
+    {
+      "preset": "baseline",
+      "n_cases": 1,
+      "mean_score": 0.3,
+      "worst_case": "b/w",
+      "worst_case_score": 0.3
+    }
+  ],
+  "issues": []
+}
+{
+  "summaries": [],
+  "issues": [
+    "D:\\ML\\starter-kit\\results\\tmpq77qxhsj\\run\\b\\w\\baseline\\summary.json: Full comparison requires 8640 steps",
+    "Missing valid result: b/w/baseline",
+    "Mixed steps, simulator or environment fingerprints"
+  ]
+}
+{
+  "summaries": [
+    {
+      "preset": "baseline",
+      "n_cases": 1,
+      "mean_score": 0.3,
+      "worst_case": "b/w",
+      "worst_case_score": 0.3
+    }
+  ],
+  "issues": [
+    "Missing valid result: b/w/precondition"
+  ]
+}
+{
+  "summaries": [
+    {
+      "preset": "baseline",
+      "n_cases": 1,
+      "mean_score": 0.3,
+      "worst_case": "b/w",
+      "worst_case_score": 0.3
+    }
+  ],
+  "issues": [
+    "D:\\ML\\starter-kit\\results\\tmpq77qxhsj\\other\\b\\w\\baseline\\summary.json: Conflicting duplicate result"
+  ]
+}
+{
+  "summaries": [
+    {
+      "preset": "baseline",
+      "n_cases": 1,
+      "mean_score": 0.3,
+      "worst_case": "b/w",
+      "worst_case_score": 0.3
+    }
+  ],
+  "issues": [
+    "D:\\ML\\starter-kit\\results\\tmpq77qxhsj\\other\\b\\w\\baseline\\summary.json: Conflicting duplicate result"
+  ]
+}

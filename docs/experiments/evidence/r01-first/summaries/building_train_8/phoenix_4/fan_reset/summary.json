@@ -1,0 +1,24 @@
+{
+  "case": "building_train_8/phoenix_4",
+  "policy": "fan_reset",
+  "case_sha256": "7193ce39fa08e4f3522d38cf95fb3d66ea2bab40724cf82b7a886622f92aa477",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "config": {
+    "RESET_FULL_K": 4.0,
+    "precondition": false,
+    "fan_reset": true
+  },
+  "status": "ok",
+  "total_steps": 1152,
+  "total_reward": -116.50897915271344,
+  "avg_reward": -0.10113626662561931,
+  "score": 0.10113626662561931,
+  "occupied_steps": 469,
+  "seconds_per_step": 0.08399514444442957,
+  "wall_seconds": 106.4237143999926,
+  "comfort_loss": 0.062467017296664075,
+  "energy_loss": 0.028167553879716756,
+  "carbon_loss": 0.010501695202078231,
+  "components_sha256": "4cd7ac6f7ce86fe8e0f7ae47eb5692bb7bd66c72f368ae80fcbbf70ec339cc1a"
+}

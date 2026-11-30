@@ -1,0 +1,24 @@
+{
+  "case": "building_train_1/fairbanks_1",
+  "policy": "precondition",
+  "case_sha256": "9692fb9c05f4683979fadc113eb8f5677fbc683a6e619acf5a38c03a57c8ad33",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "simulator_sha256": "3e8c6ece276077d6be2027fd4616b7713ca35631683de380819fa2c2d299a39a",
+  "config": {
+    "RESET_FULL_K": 4.0,
+    "precondition": true,
+    "fan_reset": false
+  },
+  "status": "ok",
+  "total_steps": 1152,
+  "total_reward": -274.11290433770046,
+  "avg_reward": -0.23794522945980942,
+  "score": 0.23794522945980942,
+  "occupied_steps": 313,
+  "seconds_per_step": 0.1413715328993198,
+  "wall_seconds": 177.89546329999575,
+  "comfort_loss": 0.07551945738280968,
+  "energy_loss": 0.06370119676289,
+  "carbon_loss": 0.09872457561894205,
+  "components_sha256": "0d4bf7d1513d60a5d2515397cc8f28dacb2b713e8fc8f2e754b0b26e10def5cd"
+}

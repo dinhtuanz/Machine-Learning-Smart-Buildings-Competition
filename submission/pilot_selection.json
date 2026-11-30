@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "round": "r01",
+  "status": "provisional-pilot",
+  "selection_level": "screen-only; full-episode holdout not performed",
+  "winner_preset": "precondition",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "screen_steps": 1152,
+  "screen_cases": 5,
+  "baseline_score": 0.10052457535782082,
+  "candidate_score": 0.08446099806151197,
+  "relative_change_percent": -15.979751457919589,
+  "comparison_path": "results\\sb\\r01-screen\\compare\\comparison.json",
+  "holdout_opened": false,
+  "leaderboard_score": null,
+  "target_status": "UNVERIFIED"
+}

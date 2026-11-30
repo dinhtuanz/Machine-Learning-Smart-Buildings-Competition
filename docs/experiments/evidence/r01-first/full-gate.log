@@ -1,0 +1,14 @@
+{
+  "summaries": [],
+  "issues": [
+    "results\\sb\\r01-final-smoke\\building_train_1\\fairbanks_1\\pid_water\\summary.json: Full comparison requires 8640 steps",
+    "results\\sb\\r01-final-smoke\\building_train_1\\fairbanks_1\\baseline\\summary.json: Full comparison requires 8640 steps",
+    "results\\sb\\r01-final-smoke\\building_train_8\\phoenix_4\\pid_water\\summary.json: Full comparison requires 8640 steps",
+    "results\\sb\\r01-final-smoke\\building_train_8\\phoenix_4\\baseline\\summary.json: Full comparison requires 8640 steps",
+    "Missing valid result: building_train_1/fairbanks_1/pid_water",
+    "Missing valid result: building_train_1/fairbanks_1/baseline",
+    "Missing valid result: building_train_8/phoenix_4/pid_water",
+    "Missing valid result: building_train_8/phoenix_4/baseline",
+    "Mixed steps, simulator or environment fingerprints"
+  ]
+}

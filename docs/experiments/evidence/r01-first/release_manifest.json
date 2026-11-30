@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "preset": "precondition",
+  "config": {
+    "preset": "precondition",
+    "precondition": true,
+    "fan_reset": false,
+    "RESET_FULL_K": 4.0,
+    "RESET_EFFORT_WEIGHT": 1.0,
+    "RESET_EFFORT_QUANTILE": 0.25,
+    "RESET_DEADBAND_K": 0.25,
+    "RESET_INTEGRAL_GAIN": 0.0,
+    "RESET_INTEGRAL_DECAY": 0.99,
+    "REHEAT_FULL_K": 2.0,
+    "FAN_FLOOR_PA": 200.0,
+    "FAN_RAISE_PA": 100.0,
+    "FAN_LOWER_PA": 50.0,
+    "FAN_RAISE_STEPS": 3,
+    "FAN_LOWER_STEPS": 6,
+    "USE_SENSOR_BAND": false,
+    "USE_WORST_ZONE": false,
+    "kp": 0.5,
+    "ki": 0.02,
+    "kd": 0.1,
+    "integral_limit": 10.0,
+    "zone_damper_full_k": 2.0
+  },
+  "builder_sha256": "a7c0a08c2ae19b72351de82cee703245b7588076689aa1c8f6123f524021638e",
+  "policy_sha256": "7f8fce4739ff64c402e038d19921c17f2608d9542e79c61b28a918c16e313d99",
+  "contract_sha256": "5045052ec4a8b6567c5a737882cc0105dbe45a2348a636700578430ecb2095df",
+  "files": {
+    "LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "NOTICE": "7dce49fc795f5c276ade44d4dcb9fcfe1751facef55f8d11c03e990117812e87",
+    "config.json": "3f32df7eba66dea6c86309432c43370b214db11222bf24967a84eac940243c5e",
+    "controller.py": "fe312584542882353f146352b7749ac95266b0f8f6d3f5609941bc449a24c728"
+  },
+  "dependencies": [
+    "numpy (Kaggle runtime)",
+    "official competition inference server (competition input)"
+  ],
+  "selection_level": "pilot-screen-only",
+  "kaggle_score": null,
+  "code_zip_sha256": "6c85209d696b584bb365157f8fb12b0a7a201cebb2db885eb4eefd45522889f5",
+  "notebook_sha256": "75ee95615922b45704424e248912147dedfce691119989af8b3d1ef44905f53f"
+}

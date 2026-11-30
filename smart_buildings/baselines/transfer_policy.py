@@ -1,9 +1,8 @@
-"""Starting point for your own policy. Edit this file.
+"""HVAC control presets based on the official PID water-reset controller.
 
-This is the template a submission is built from. As shipped it returns the zero
-action on every step, which is a valid action but a poor controller: it does
-nothing at all. It exists so `python -m smart_buildings.evaluate` runs out of
-the box and so you have a working shape to edit rather than a blank file.
+The baseline retains the original 4 K reset band. Optional presets add schedule
+preconditioning and demand-driven fan static pressure. Select a preset using
+the constructor; the evaluator uses the release default.
 
 Run it with:
 
@@ -140,7 +139,7 @@ the penalty is **unbounded** -- it grows quadratically once a zone is more than
 5 K outside the band, so one badly neglected zone can dominate a whole episode.
 
 Doing nothing is not safe, and the zero action is not "nothing". Zero is the
-*middle* of each normalised range, so leaving this file as shipped commands every
+*middle* of each normalised range, so returning a zero action commands every
 damper half open and every valve half shut, not off. Look at the shipped
 baselines in this directory for reference points. The four that define the
 score are ``bang_bang``, ``fixed_setpoint``, ``pid`` and ``pid_water``, and the
@@ -151,53 +150,136 @@ the floor everywhere has to be good in both. ``all_off`` is runnable too, as a
 sense of what an actually-off building costs, but it is not one of the four.
 """
 
-from collections.abc import Mapping
-from typing import Any
+from smart_buildings.baselines.pid_plus import PIDWaterResetPolicy
 
 import numpy as np
 
 
-class TransferPolicy:
-    """Returns the zero action every step. Replace ``get_action`` with control."""
+class TransferPolicy(PIDWaterResetPolicy):
+    """Preset-based HVAC policy with optional preconditioning and fan reset."""
 
-    name = "transfer"
+    DEFAULT_PRESET = "baseline"
+    PRESETS = {
+        "baseline": {"precondition": False, "fan_reset": False},
+        "precondition": {"precondition": True, "fan_reset": False},
+        "fan_reset": {"precondition": False, "fan_reset": True},
+        "precondition_fan": {"precondition": True, "fan_reset": True},
+    }
+    RESET_FULL_K = 4.0
+    FAN_FLOOR_PA = 200.0
+    FAN_RAISE_PA = 100.0
+    FAN_LOWER_PA = 50.0
+    FAN_RAISE_STEPS = 3
+    FAN_LOWER_STEPS = 6
 
-    def __init__(
-        self,
-        building_meta_data: Mapping[str, Any],
-        action_spec: Any,
-    ) -> None:
-        """Set up whatever your policy needs, once per building.
-
-        Args:
-            building_meta_data: Action indices, observation field names,
-                zone-to-AHU assignment, floor plan, comfort schedule and
-                normalisation constants for this building. Build any index
-                tables here, not in ``get_action`` -- this runs once, that runs
-                8640 times.
-            action_spec: The hybrid action spec for this building.
-        """
-        self.metadata = building_meta_data
-        self.action_spec = action_spec
-        self.n_discrete = int(building_meta_data["n_discrete_action"])
-        self.n_continuous = int(building_meta_data["n_continuous_action"])
-
-        # Number of air handlers. Counted from the index table rather than from
-        # the action width, which also carries the water system and two entries
-        # per VAV box.
-        self.num_ahus = len(building_meta_data["temp_indices"])
-
-    def get_action(self, obs: np.ndarray) -> dict[str, np.ndarray]:
-        """Return one action for the current observation.
-
-        Args:
-            obs: Flat observation vector for this building.
-
-        Returns:
-            ``{"continuous_action": float32 (3K+2+2V,),
-               "discrete_action": int32 (K+1,)}``
-        """
-        return {
-            "continuous_action": np.zeros(self.n_continuous, dtype=np.float32),
-            "discrete_action": np.zeros(self.n_discrete, dtype=np.int32),
+    def __init__(self, building_meta_data, action_spec, *, preset=None):
+        self.preset = preset if preset is not None else self.DEFAULT_PRESET
+        if self.preset not in self.PRESETS:
+            raise ValueError(f"Unknown preset {self.preset!r}; choose from {tuple(self.PRESETS)}")
+        self.config = dict(self.PRESETS[self.preset])
+        super().__init__(building_meta_data, action_spec)
+        self._schedule_indices = {}
+        for flag in ("comfort_mode_now", "comfort_mode_soon"):
+            matches = [i for i, name in enumerate(self.field_names)
+                       if name == flag or name.startswith(flag + "_")]
+            self._schedule_indices[flag] = matches[0] if len(matches) == 1 else None
+        normalizers = building_meta_data.get("action_normalization_metadata", {})
+        self._fan_normalizer = {
+            ctrl["ahu_id"]: normalizers.get(
+                f"{ctrl['ahu_id']}_supply_air_static_pressure_setpoint",
+                normalizers.get("supply_air_static_pressure_setpoint"))
+            for ctrl in self.ahu_controllers
         }
+
+    @property
+    def name(self):
+        return "transfer"
+
+    def reset(self):
+        super().reset()
+        self._water_integral = 0.0
+        self._last_efforts = []
+        self._fan_state = {}
+        self._selected_fan = {}
+
+    def _control_band(self, obs):
+        fallback = super()._control_band(obs)
+        if not self.config["precondition"]:
+            return fallback
+        values = []
+        for flag in ("comfort_mode_now", "comfort_mode_soon"):
+            idx = self._schedule_indices.get(flag)
+            if idx is None or not np.isfinite(obs[idx]) or float(obs[idx]) not in (0.0, 1.0):
+                return fallback
+            values.append(bool(obs[idx]))
+        return self.comfort_temp_window if any(values) else self.eco_temp_window
+
+    def _idle_ahu(self, ctrl):
+        self._fan_state.pop(ctrl["ahu_id"], None)
+        self._selected_fan.pop(ctrl["ahu_id"], None)
+
+    def _fan_range(self, ctrl):
+        meta = self._fan_normalizer.get(ctrl["ahu_id"]) if isinstance(self._fan_normalizer, dict) else None
+        if not isinstance(meta, dict):
+            return None
+        try:
+            values = tuple(float(meta[k]) for k in (
+                "min_native_value", "max_native_value",
+                "min_normalized_value", "max_normalized_value"))
+        except (KeyError, TypeError, ValueError):
+            return None
+        lo, hi, nlo, nhi = values
+        if not all(np.isfinite(values)) or hi <= lo or nhi <= nlo:
+            return None
+        return values
+
+    def _fan_pressure(self, obs, ctrl, u, low, high):
+        baseline = super()._fan_pressure(obs, ctrl, u, low, high)
+        self._selected_fan[ctrl["ahu_id"]] = baseline
+        ranges = self._fan_range(ctrl)
+        if not self.config["fan_reset"] or ranges is None or ctrl["pressure_idx"] is None:
+            return baseline
+        zones = []
+        for vav, obs_idx, actions in ctrl["zones"]:
+            if "supply_air_damper_percentage_command" not in actions:
+                return baseline
+            temp = self._denormalize_zone_temp(obs[obs_idx])
+            if not np.isfinite(temp):
+                continue
+            lo, hi = self._zone_band(obs, vav, low, high)
+            error = abs(self._deadband_error(temp, lo, hi))
+            opening = min(1.0, error / self.zone_damper_full_k)
+            zones.append((error, opening))
+        if not zones:
+            return baseline
+        lo, hi, nlo, nhi = ranges
+        floor = float(np.clip(self.FAN_FLOOR_PA, lo, hi))
+        state = self._fan_state.setdefault(ctrl["ahu_id"], {"pa": floor, "up": 0, "down": 0})
+        increase = any(opening >= 0.90 and err > 0.20 for err, opening in zones)
+        decrease = all(opening <= 0.55 for _, opening in zones) or all(err < 0.10 for err, _ in zones)
+        state["up"] = state["up"] + 1 if increase else 0
+        state["down"] = state["down"] + 1 if decrease and not increase else 0
+        if state["up"] >= self.FAN_RAISE_STEPS:
+            state["pa"] += self.FAN_RAISE_PA
+            state["up"] = 0
+        elif state["down"] >= self.FAN_LOWER_STEPS:
+            state["pa"] -= self.FAN_LOWER_PA
+            state["down"] = 0
+        baseline_pa = lo + (baseline - nlo) / (nhi - nlo) * (hi - lo)
+        if any(err >= 2.0 for err, _ in zones):
+            state["pa"] = max(state["pa"], baseline_pa)
+        state["pa"] = float(np.clip(state["pa"], floor, hi))
+        normalized = nlo + (state["pa"] - lo) / (hi - lo) * (nhi - nlo)
+        self._selected_fan[ctrl["ahu_id"]] = float(normalized)
+        return float(normalized)
+
+    def _economizer_pressure(self, ctrl, u):
+        return self._selected_fan.get(ctrl["ahu_id"], super()._economizer_pressure(ctrl, u))
+
+    def _economizer_pressure_pa(self, ctrl, u):
+        ranges = self._fan_range(ctrl)
+        if not self.config["fan_reset"] or ranges is None:
+            return super()._economizer_pressure_pa(ctrl, u)
+        lo, hi, nlo, nhi = ranges
+        pressure = lo + (self._economizer_pressure(ctrl, u) - nlo) / (nhi - nlo) * (hi - lo)
+        return max(pressure, float(np.clip(self.FAN_FLOOR_PA, lo, hi)))

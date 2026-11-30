@@ -1,0 +1,27 @@
+python.exe : Running tests under Python 3.12.15: D:\ML\starter-kit\.venv\Scripts\python.exe
+At line:2 char:250
++ ... STEXITCODE; & '.\.venv\Scripts\python.exe' -m smart_buildings.smart_c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Running tests u...ipts\python.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[ RUN      ] BoilerEnergyBalanceTest.test_base_simulator_tank_pays_for_the_coil_heat
+I1130 02:34:40.801335 10380 finite_difference_solver.py:726] Number of boundary CVs: 48
+I1130 02:34:40.801913 10380 finite_difference_solver.py:727] Number of exterior CVs: 0
+I1130 02:34:40.801913 10380 finite_difference_solver.py:728] Number of interior CVs: 121
+[       OK ] BoilerEnergyBalanceTest.test_base_simulator_tank_pays_for_the_coil_heat
+[ RUN      ] BoilerEnergyBalanceTest.test_both_simulators_advance_the_tank
+[       OK ] BoilerEnergyBalanceTest.test_both_simulators_advance_the_tank
+[ RUN      ] BoilerEnergyBalanceTest.test_energy_is_conserved_over_a_charge_discharge_cycle
+[       OK ] BoilerEnergyBalanceTest.test_energy_is_conserved_over_a_charge_discharge_cycle
+[ RUN      ] BoilerEnergyBalanceTest.test_legacy_boiler_keeps_its_sensor_read_sequence
+I1130 02:34:40.836707 10380 finite_difference_solver.py:726] Number of boundary CVs: 48
+I1130 02:34:40.836707 10380 finite_difference_solver.py:727] Number of exterior CVs: 0
+I1130 02:34:40.836707 10380 finite_difference_solver.py:728] Number of interior CVs: 121
+[       OK ] BoilerEnergyBalanceTest.test_legacy_boiler_keeps_its_sensor_read_sequence
+[ RUN      ] BoilerEnergyBalanceTest.test_low_setpoint_does_not_give_free_heat
+[       OK ] BoilerEnergyBalanceTest.test_low_setpoint_does_not_give_free_heat
+----------------------------------------------------------------------
+Ran 5 tests in 0.051s
+
+OK
