@@ -1,7 +1,8 @@
 """Team entry point for the starter kit's PID water-reset baseline.
 
 The default preset, ``baseline``, uses ``PIDWaterResetPolicy`` with the original
-4 K water reset band.
+4 K water reset band. Select ``preset="precondition"`` to use the comfort band
+as soon as the simulator's 60-minute schedule lookahead reports comfort mode.
 
 Run it with:
 
@@ -152,6 +153,8 @@ sense of what an actually-off building costs, but it is not one of the four.
 from collections.abc import Mapping
 from typing import Any
 
+import numpy as np
+
 from smart_buildings.baselines.pid_plus import PIDWaterResetPolicy
 
 
@@ -160,6 +163,7 @@ class TransferPolicy(PIDWaterResetPolicy):
 
     name = "transfer"
     DEFAULT_PRESET = "baseline"
+    PRESETS = ("baseline", "precondition")
 
     def __init__(
         self,
@@ -169,11 +173,31 @@ class TransferPolicy(PIDWaterResetPolicy):
         preset: str | None = None,
     ) -> None:
         self.preset = self.DEFAULT_PRESET if preset is None else preset
-        if self.preset != "baseline":
+        if self.preset not in self.PRESETS:
             raise ValueError(
-                f"Unknown transfer preset {self.preset!r}. Available: 'baseline'."
+                f"Unknown transfer preset {self.preset!r}. "
+                f"Available: {', '.join(self.PRESETS)}."
             )
         super().__init__(building_meta_data, action_spec)
+        field_indices = {name: i for i, name in enumerate(self.field_names)}
+        self._comfort_mode_now_idx = field_indices.get("comfort_mode_now")
+        self._comfort_mode_soon_idx = field_indices.get("comfort_mode_soon")
+
+    def _temperature_window(self, obs: np.ndarray) -> tuple[float, float]:
+        now_idx, soon_idx = self._comfort_mode_now_idx, self._comfort_mode_soon_idx
+        if (
+            self.preset != "precondition"
+            or now_idx is None
+            or soon_idx is None
+            or now_idx >= len(obs)
+            or soon_idx >= len(obs)
+        ):
+            return super()._temperature_window(obs)
+
+        now, soon = obs[now_idx], obs[soon_idx]
+        if now not in (0.0, 1.0) or soon not in (0.0, 1.0):
+            return super()._temperature_window(obs)
+        return self.comfort_temp_window if now or soon else self.eco_temp_window
 
     def reset(self) -> None:
         """Clear the AHU and water-loop state for a new episode."""

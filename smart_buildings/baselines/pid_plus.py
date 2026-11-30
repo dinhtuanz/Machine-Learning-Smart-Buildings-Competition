@@ -181,15 +181,19 @@ class PIDWorstZonePolicy(PIDPolicy):
     def _ahu_error(self, obs: np.ndarray, ctrl, low: float, high: float) -> float:
         return self._worst_zone_error(obs, ctrl, low, high)
 
-    def get_action(self, obs: np.ndarray) -> dict[str, Any]:
+    def _temperature_window(self, obs: np.ndarray) -> tuple[float, float]:
+        """Select the active band from the baseline's weekday and hour rules."""
         hour, day = self._get_hour_and_day(obs)
-        is_weekday = day < 5
-        is_work_hour = self.morning_start_hour <= hour < self.evening_start_hour
-        if is_weekday and is_work_hour:
-            low_temp, high_temp = self.comfort_temp_window
-        else:
-            low_temp, high_temp = self.eco_temp_window
+        if day < 5 and self.morning_start_hour <= hour < self.evening_start_hour:
+            return self.comfort_temp_window
+        return self.eco_temp_window
 
+    def get_action(self, obs: np.ndarray) -> dict[str, Any]:
+        return self._air_action(obs, *self._temperature_window(obs))
+
+    def _air_action(
+        self, obs: np.ndarray, low_temp: float, high_temp: float
+    ) -> dict[str, Any]:
         continuous = np.zeros(self.n_continuous, dtype=np.float32)
         discrete = np.zeros(self.n_discrete, dtype=np.int32)
         any_heating = False
@@ -514,13 +518,11 @@ class PIDWaterResetPolicy(PIDProportionalReheatPolicy):
         return float(np.mean(shortfalls)) if shortfalls else 0.0
 
     def get_action(self, obs):
-        action = super().get_action(obs)
+        low, high = self._temperature_window(obs)
+        action = self._air_action(obs, low, high)
         if self.water_temp_idx is None:
             return action
 
-        hour, day = self._get_hour_and_day(obs)
-        is_work = day < 5 and self.morning_start_hour <= hour < self.evening_start_hour
-        low, high = self.comfort_temp_window if is_work else self.eco_temp_window
         shortfall = self._heating_shortfall(obs, low, high)
 
         # The integrator is updated on every step, including steps where no
