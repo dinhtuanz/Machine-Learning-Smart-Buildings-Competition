@@ -1,0 +1,22 @@
+{
+  "target": 0.00950,
+  "full_steps": 8640,
+  "holdout_building": "building_train_8",
+  "smoke_scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/phoenix_6",
+    "building_train_5/singapore_4"
+  ],
+  "screen_scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/phoenix_6",
+    "building_train_4/denver_2",
+    "building_train_5/singapore_4",
+    "building_train_7/atlanta_8"
+  ],
+  "smoke_steps": 24,
+  "screen_steps": 1152,
+  "minimum_full_improvement": 0.00001,
+  "holdout_absolute_tolerance": 0.00010,
+  "holdout_relative_tolerance": 0.02
+}

@@ -1,5 +1,8 @@
 # Smart Buildings Foundation Model Competition — Starter Kit
 
+Mở repo trong Codex và nhắn **“Nghiên cứu vòng tiếp theo”** để chạy một
+vòng nghiên cứu và lưu báo cáo. Xem [hướng dẫn](research/README.md).
+
 Develop a single control policy that operates the HVAC systems of commercial
 buildings across a range of layouts and weather conditions, deciding when to
 run each air handler and the hot-water pump, setting their temperature and

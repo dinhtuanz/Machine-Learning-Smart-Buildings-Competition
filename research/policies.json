@@ -1,0 +1,17 @@
+{
+  "pid_water": {
+    "entrypoint": "smart_buildings.baselines.pid_plus:PIDWaterResetPolicy",
+    "files": [
+      "smart_buildings/baselines/pid_plus.py",
+      "smart_buildings/baselines/pid.py"
+    ]
+  },
+  "bang_bang": {
+    "entrypoint": "smart_buildings.baselines.bang_bang:BangBangPolicy",
+    "files": ["smart_buildings/baselines/bang_bang.py"]
+  },
+  "transfer": {
+    "entrypoint": "smart_buildings.baselines.transfer_policy:TransferPolicy",
+    "files": ["smart_buildings/baselines/transfer_policy.py"]
+  }
+}
