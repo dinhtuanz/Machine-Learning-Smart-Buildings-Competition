@@ -13,5 +13,13 @@
   "transfer": {
     "entrypoint": "smart_buildings.baselines.transfer_policy:TransferPolicy",
     "files": ["smart_buildings/baselines/transfer_policy.py"]
+  },
+  "r0001": {
+    "entrypoint": "research.controllers.round_0001:EcoHeatingPressurePolicy",
+    "files": [
+      "research/controllers/round_0001.py",
+      "smart_buildings/baselines/pid_plus.py",
+      "smart_buildings/baselines/pid.py"
+    ]
   }
 }
